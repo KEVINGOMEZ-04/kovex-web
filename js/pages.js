@@ -9,14 +9,14 @@
   /* ---------- Fondo WebGL ---------- */
   const FRAG = `
 precision highp float;
-uniform vec2 uRes, uPointer; uniform float uTime, uShift, uEnergy;
+uniform vec2 uRes, uPointer; uniform float uTime, uShift, uEnergy; uniform vec3 uTint;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
 void main(){
   vec2 uv = gl_FragCoord.xy / uRes;
   float asp = uRes.x / uRes.y;
   vec2 p = (uv - .5) * vec2(asp, 1.);
   vec2 q = vec2(.86 * p.x + .51 * p.y, -.51 * p.x + .86 * p.y) + uPointer * .035;
-  vec3 tint = vec3(.49,.17,1.);
+  vec3 tint = uTint;
   vec3 col = vec3(.014,.006,.036);
   col += tint * .17 * exp(-3.2 * length(p - vec2(-asp*.52, .5)));
   col += tint * .13 * exp(-2.8 * length(p - vec2(asp*.5, -.5)));
@@ -54,7 +54,8 @@ void main(){
       gl.enableVertexAttribArray(0);
       gl.bindAttribLocation(pr, 0, 'a');
       gl.vertexAttribPointer(gl.getAttribLocation(pr, 'a'), 2, gl.FLOAT, false, 0, 0);
-      const u = Object.fromEntries(['uRes', 'uPointer', 'uTime', 'uShift', 'uEnergy'].map((n) => [n, gl.getUniformLocation(pr, n)]));
+      const u = Object.fromEntries(['uRes', 'uPointer', 'uTime', 'uShift', 'uEnergy', 'uTint'].map((n) => [n, gl.getUniformLocation(pr, n)]));
+      gl.uniform3fv(u.uTint, (document.body.dataset.tint || '0.49,0.17,1').split(',').map(Number));
       draw = (time, px, py, shift, energy) => {
         gl.uniform2f(u.uRes, canvas.width, canvas.height);
         gl.uniform2f(u.uPointer, px, py);

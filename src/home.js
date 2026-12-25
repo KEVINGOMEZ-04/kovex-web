@@ -68,7 +68,7 @@ void main(){
 }`;
 const FRAG = `
 precision highp float;
-uniform sampler2D uMap; uniform vec3 uLight; uniform float uSweep, uFade; uniform vec4 uBox;
+uniform sampler2D uMap; uniform vec3 uLight; uniform float uSweep, uFade, uDim; uniform vec4 uBox;
 varying vec3 vN, vV; varying vec2 vP; varying float vFront;
 void main(){
   vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
@@ -83,9 +83,10 @@ void main(){
   c += vec3(.72,.56,1.) * (spec * .2 + rim * .5);
   float s = (vP.x + vP.y) - uSweep;
   c += vec3(.8,.7,1.) * exp(-s * s * 26.) * .2;
-  gl_FragColor = vec4(c, uFade);
+  gl_FragColor = vec4(c * uDim * mix(vec3(.62,.34,1.25), vec3(1.), uDim), uFade);
 }`;
 
+const ORDER = [0, 2, 1]; // tallo, pierna y cinta: en que momento pasa cada una al frente
 const S = 2.6 / 1052;            // el logo mide 2.6 unidades de alto
 const CX = 680, CY = 726;
 const TIP = new Vector3((1330 - CX) * S, (CY - 187) * S, 0.16);
@@ -127,7 +128,7 @@ const MAPS = {
 function buildLogo(light) {
   const loader = new SVGLoader();
   const group = new Group();
-  const make = (d, key, slope, lift, out, spin, bevel = 9) => {
+  const make = (d, key, slope, lift, out, spin, apart, core, bevel = 9) => {
     const shape = loader.parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${d}"/></svg>`).paths[0].toShapes(true)[0];
     const geo = new ExtrudeGeometry(shape, {
       depth: 74, curveSegments: 40, bevelEnabled: true, bevelThickness: 12, bevelSize: bevel, bevelOffset: -bevel, bevelSegments: 5
@@ -144,19 +145,19 @@ function buildLogo(light) {
       vertexShader: VERT, fragmentShader: FRAG, side: DoubleSide, transparent: true,
       uniforms: {
         uMap: { value: gradientMap(MAPS[key]) }, uSlope: { value: new Vector2(...slope) }, uLift: { value: lift },
-        uLight: light, uSweep: { value: -9 }, uFade: { value: 1 },
+        uLight: light, uSweep: { value: -9 }, uFade: { value: 1 }, uDim: { value: 1 },
         uBox: { value: [-CX * S, (CY - 1320) * S, 1560 * S, 1320 * S] }
       }
     });
     const mesh = new Mesh(geo, mat);
-    mesh.userData = { out: new Vector3(...out), spin };
+    mesh.userData = { out: new Vector3(...out), spin, apart: new Vector3(...apart), core: new Vector3(...core), dim: 1 };
     group.add(mesh);
     return mesh;
   };
   const parts = [
-    make(STEM, 'stem', [0, 0], 0, [-3.2, -1.4, 7.2], [0.5, -1.1, 0.35]),
-    make(LEG, 'leg', [0.05, -0.02], -0.05, [3.4, -3.1, 6.2], [-0.8, 0.9, -0.5]),
-    make(RIBBON, 'ribbon', [0.075, 0.075], 0.2, [1.7, 2.9, 8.4], [0.7, 0.8, 0.6], 3)
+    make(STEM, 'stem', [0, 0], 0, [-3.2, -1.4, 7.2], [0.5, -1.1, 0.35], [-0.85, 0.1, -0.7], [-1.03, 0, 0]),
+    make(LEG, 'leg', [0.05, -0.02], -0.05, [3.4, -3.1, 6.2], [-0.8, 0.9, -0.5], [0.75, -0.7, -0.5], [0.37, -0.68, 0]),
+    make(RIBBON, 'ribbon', [0.075, 0.075], 0.2, [1.7, 2.9, 8.4], [0.7, 0.8, 0.6], [0.45, 0.75, -0.3], [-0.05, 0.05, 0], 3)
   ];
   return { group, parts };
 }
@@ -221,18 +222,15 @@ function start() {
   /* ---------- DOM ---------- */
   const journey = $('.journey');
   const hero = $('.beat-hero');
-  const beats = $$('.beat-ruma');
-  const phone = $('.device');
-  const shots = $$('.device-screen img');
-  const fiesta = $('.fiesta');
-  const table = $('.table');
-  const seats = $$('.seat');
+  const beats = $$('.beat-craft');
+  const project = $('.project');
+  const showcase = $('.project-phones');
   const words = $$('.creed-line span');
   const creed = $('.creed');
   const finale = $('.finale');
   const finalCopy = $('.finale-copy');
-  const TINTS = ['#7c2bff', '#7c2bff', '#8a35ff', '#5a38ff', '#b52cf0', '#7c2bff'].map((c) => new Color(c));
-  const BEAT0 = 1.55, STEP = 0.95;
+  const VIOLET = new Color('#7c2bff'), RUMA = new Color('#2f55ff');
+  const BEAT0 = 1.2, STEP = 1;
 
   let W = 1, H = 1, mobile = false, ratio = Math.min(devicePixelRatio || 1, 1.75);
   const resize = () => {
@@ -249,43 +247,6 @@ function start() {
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     window.addEventListener('pointermove', (e) => aim.set((e.clientX / W) * 2 - 1, 1 - (e.clientY / H) * 2), { passive: true });
   }
-
-  /* ---------- Modo Fiesta ---------- */
-  let lit = 0, spinning = false, spun = false, hopTimer = 0;
-  const result = $('.fiesta-result');
-  const setLit = (i) => { lit = i; seats.forEach((s, n) => s.classList.toggle('is-lit', n === i)); };
-  const PROMPTS = [
-    ['Verdad', '¿Cuál ha sido el plan improvisado que terminó siendo inolvidable?'],
-    ['Reto', 'Recomienda en 15 segundos una película que todos deban ver.'],
-    ['Castigo ligero', 'Elige la próxima salida y manda tú el primer recordatorio.'],
-    ['Verdad', '¿Qué recuerdo volverías a vivir este fin de semana?']
-  ];
-  const spin = () => {
-    if (spinning) return;
-    spinning = true;
-    clearTimeout(hopTimer);
-    seats.forEach((s) => s.classList.remove('is-winner'));
-    result.classList.remove('is-on');
-    const total = seats.length * 3 + Math.floor(Math.random() * seats.length);
-    let hop = 0;
-    const next = () => {
-      setLit((lit + 1) % seats.length);
-      hop += 1;
-      if (hop < total) { hopTimer = setTimeout(next, 70 + (hop / total) ** 3 * 380); return; }
-      hopTimer = setTimeout(() => {
-        seats[lit].classList.add('is-winner');
-        const [kind, text] = PROMPTS[Math.floor(Math.random() * PROMPTS.length)];
-        $('b', result).textContent = `${kind} para ${seats[lit].dataset.name}`;
-        $('span', result).textContent = text;
-        result.classList.add('is-on');
-        flash = 1;
-        spinning = false;
-      }, 420);
-    };
-    next();
-  };
-  $('.fiesta-spin').addEventListener('click', spin);
-  setLit(0);
 
   /* ---------- Destino de la estrella en la pantalla ---------- */
   const v = new Vector3();
@@ -332,73 +293,63 @@ function start() {
     speed = damp(speed, clamp(Math.abs(y - lastY) / H / Math.max(dt, 0.008) / 3), 5, dt); lastY = y;
     flash = damp(flash, 0, 2.4, dt);
 
-    /* Logo: entra armandose, se abre al bajar y se cierra al final */
+    /* Logo: se arma al entrar, separa sus piezas para contar el oficio y se vuelve a armar */
     const i = intro();
     const atEnd = fin > 0.01;
-    const open = atEnd ? 1 - ramp(fin, 0.25, 0.86) : ramp(t, 0.12, 1.35);
-    logo.visible = (t < 1.4 && !atEnd) || atEnd;
+    const lastB = beats.length - 1;
+    const b = (t - BEAT0) / STEP;
+    const apart = atEnd ? 0 : ramp(t, 0.35, BEAT0 - 0.15) * (1 - ramp(b, lastB + 0.35, lastB + 0.85));
+    const open = atEnd ? 1 - ramp(fin, 0.25, 0.86) : 0;
+    const leave = Math.max(0, -(journey.getBoundingClientRect().bottom - H) / H);
+    logo.visible = atEnd || leave < 1.2;
     if (logo.visible) {
       const fit = mobile ? Math.min(0.78, (W / H) * 1.35) : clamp(W / H / 1.6, 0.72, 1);
       const px = atEnd || mobile ? 0 : 2.12 * clamp(W / H / 1.6, 0.6, 1.15);
-      const py = atEnd ? (mobile ? 0.95 : 0.85) : (mobile ? 1.05 : 0.28);
-      const scale = fit * (atEnd ? 0.74 : 1);
-      logo.position.set(lerp(px, 0, open), lerp(py, 0, open) + Math.sin(time * 0.7) * 0.035, 0);
-      logo.scale.setScalar(scale);
-      logo.rotation.y = pointer.x * 0.42 - (atEnd || mobile ? 0 : 0.2) + Math.sin(time * 0.45) * 0.09;
-      logo.rotation.x = -pointer.y * 0.24 + Math.sin(time * 0.6) * 0.03;
+      const py = atEnd ? (mobile ? 0.95 : 0.85) : (mobile ? 1.05 : 0.28 * (1 - apart));
+      const lift = atEnd ? 0 : leave * 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
+      logo.position.set(lerp(px, 0, open), lerp(py, 0, open) + lift + Math.sin(time * 0.7) * 0.035, 0);
+      logo.scale.setScalar(fit * (atEnd ? 0.74 : lerp(1, 0.86, apart)));
+      logo.rotation.y = pointer.x * 0.42 - (atEnd || mobile ? 0 : 0.2) + Math.sin(time * 0.45) * 0.09 + apart * (Math.sin(clamp(b, -0.5, lastB + 0.5) * 1.5) * 0.42 - 0.1);
+      logo.rotation.x = -pointer.y * 0.24 + Math.sin(time * 0.6) * 0.03 + apart * 0.12;
+      const focus = parts.map((_, n) => (atEnd ? 0 : (1 - ramp(Math.abs(b - ORDER[n]), 0.3, 0.62)) * apart));
+      const top3 = Math.max(...focus);
       parts.forEach((m, n) => {
-        const own = atEnd ? 0 : 1 - outCubic(clamp((i * 2.1 - n * 0.22) / 1.4));
-        const k = Math.min(1, open + own * 0.8);
-        const e = k * k * (atEnd ? 1.15 : 1.05);
-        m.position.copy(m.userData.out).multiplyScalar(e);
-        m.rotation.set(m.userData.spin[0] * k, m.userData.spin[1] * k, m.userData.spin[2] * k);
-        m.material.uniforms.uSweep.value = ((time * 0.62) % 5.5) * 1.6 - 3.4;
-        m.material.uniforms.uFade.value = atEnd ? ramp(fin, 0.12, 0.4) : ramp(i, 0, 0.25) * (1 - ramp(open, 0.82, 1));
+        const u = m.userData, k0 = atEnd ? 0 : 1 - outCubic(clamp((i * 2.1 - n * 0.22) / 1.4));
+        const k = Math.min(1, open + k0 * 0.8), e = k * k * 1.1, f = focus[n];
+        m.position.copy(u.out).multiplyScalar(e);
+        m.position.x += lerp(u.apart.x, -u.core.x, f) * apart;
+        m.position.y += lerp(u.apart.y, -u.core.y, f) * apart;
+        m.position.z += lerp(u.apart.z, mobile ? 0.9 : 1.5, f) * apart;
+        m.rotation.set(u.spin[0] * k + f * Math.sin(time * 0.8) * 0.1, u.spin[1] * k + f * Math.sin(time * 0.6) * 0.22, u.spin[2] * k);
+        const uni = m.material.uniforms;
+        uni.uDim.value = 1 - 0.76 * Math.max(0, top3 - f);
+        uni.uSweep.value = ((time * 0.62) % 5.5) * 1.6 - 3.4;
+        uni.uFade.value = atEnd ? ramp(fin, 0.12, 0.4) : ramp(i, 0, 0.25);
       });
       logo.updateMatrixWorld();
       logoTip.copy(TIP).applyMatrix4(logo.matrixWorld);
     }
     light.value.set(-0.5 + pointer.x * 1.4, 0.75 + pointer.y, 1.05);
 
-    /* Portada y recorrido de Ruma */
+    /* Textos del oficio */
     const inJourney = -top(journey) < journey.offsetHeight + H * 0.2;
-    const b = (t - BEAT0) / STEP;
-    const near = clamp(Math.round(b), 0, beats.length - 1);
+    const near = clamp(Math.round(b), 0, lastB);
     if (inJourney) {
       show(hero, 1 - ramp(t, 0.12, 0.55), -t * H * 0.22);
       beats.forEach((el, n) => {
-        const d = b - n;
-        const o = n === beats.length - 1 && d > 0 ? 1 : 1 - ramp(Math.abs(d), 0.27, 0.5);
-        show(el, o, -clamp(d, -1, 1) * 90 * (n === beats.length - 1 && d > 0 ? 0 : 1));
+        const d = b - n, hold = n === lastB && d > 0;
+        show(el, hold ? 1 : 1 - ramp(Math.abs(d), 0.3, 0.57), hold ? 0 : -clamp(d, -1, 1) * 90);
       });
-      const come = ramp(t, 0.75, BEAT0);
-      const base = Math.floor(clamp(b, 0, beats.length - 1));
-      const mix = ramp(clamp(b, 0, beats.length - 1) - base, 0.22, 0.78);
-      const sideOf = (n) => (n % 2 ? -1 : 1);
-      const side = lerp(sideOf(base), sideOf(Math.min(base + 1, beats.length - 1)), mix);
-      const turn = Math.sin(mix * Math.PI);
-      const x = mobile ? side * W * 0.03 : side * Math.min(W * 0.2, 310);
-      const ry = -side * (mobile ? 15 : 25) + pointer.x * 7 + (1 - come) * 70;
-      const rx = 5 - pointer.y * 5 + (1 - come) * 38 + turn * 7;
-      phone.style.transform = `translate3d(${x.toFixed(1)}px,${((1 - come) * H * 0.95 + Math.sin(time * 0.8) * 6).toFixed(1)}px,${(-turn * 190).toFixed(0)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${(side * 2.5).toFixed(2)}deg)`;
-      phone.style.visibility = come < 0.01 ? 'hidden' : 'visible';
-      phone.style.setProperty('--glare', `${(50 + ry * 2.4).toFixed(1)}%`);
-      if (near !== beatNow) {
-        shots.forEach((im, n) => {
-          im.classList.toggle('is-under', n === beatNow);
-          im.classList.toggle('is-on', n === near);
-        });
-        beatNow = near;
-      }
     }
 
-    /* Mesa de Modo Fiesta */
-    const ft = top(fiesta);
-    const inFiesta = ft < H * 0.55 && ft + fiesta.offsetHeight > H * 0.35;
-    if (ft < H && ft + fiesta.offsetHeight > 0) {
-      const f = clamp((H - ft) / (H * 1.1));
-      table.style.transform = `rotateX(${lerp(8, 50, outCubic(f)).toFixed(2)}deg) rotateZ(${(lerp(-60, 0, outCubic(f)) + pointer.x * 5).toFixed(2)}deg) scale(${lerp(0.7, 1, f).toFixed(3)})`;
-      if (!spun && ft < H * 0.3) { spun = true; setTimeout(spin, 500); }
+    /* Proyecto destacado */
+    const pr = project.getBoundingClientRect();
+    if (pr.top < H && pr.bottom > 0) {
+      const f = outCubic(clamp((H - pr.top) / (H * 1.05)));
+      showcase.style.setProperty('--open', f.toFixed(3));
+      showcase.style.setProperty('--ry', `${(pointer.x * 8).toFixed(2)}deg`);
+      showcase.style.setProperty('--rx', `${(lerp(26, 0, f) - pointer.y * 5).toFixed(2)}deg`);
+      project.style.setProperty('--peek', ramp(f, 0.3, 0.75).toFixed(3));
     }
 
     /* Manifiesto: la estrella va leyendo la frase */
@@ -419,7 +370,7 @@ function start() {
       const n = clamp(Math.floor(creedP * words.length), 0, words.length - 1);
       const r = words[n].getBoundingClientRect();
       toWorld(r.right + 6, r.top + r.height * 0.18, starGoal); want = mobile ? 0.34 : 0.44; chase = 9;
-    } else if (inFiesta) { slotOf($('i', seats[lit]), starGoal); want = mobile ? 0.5 : 0.75; chase = spinning ? 22 : 10; }
+    } else if (leave > 0.35 && !atEnd) { slotOf($('.project-star'), starGoal); want = mobile ? 0.34 : 0.44; }
     else if (t > 0.5) { slotOf($('.star-slot', beats[near]), starGoal); want = mobile ? 0.34 : 0.4; }
     else { starGoal.copy(logoTip); want = 0.95 * logo.scale.x * ramp(i, 0.72, 0.95); chase = i < 1 ? 40 : 14; }
     if (time < 0.1) starPos.copy(starGoal);
@@ -447,12 +398,11 @@ function start() {
     /* Fondo */
     const u = silk.uniforms;
     u.uTime.value = time; u.uPointer.value.copy(pointer);
-    const passing = Math.sin(clamp(t / 1.5) * Math.PI);
+    const passing = Math.sin(clamp(t / 1.3) * Math.PI);
     u.uEnergy.value = damp(u.uEnergy.value, clamp((atEnd ? 1 - ramp(fin, 0.4, 0.9) : passing) * 0.85 + speed * 0.25), 4, dt);
     u.uShift.value = (window.scrollY / H) * 0.42;
     u.uFlash.value = flash;
-    const tint = t > 0.9 && inJourney ? TINTS[near + 1] : TINTS[0];
-    u.uTint.value.lerp(tint, 1 - Math.exp(-2.2 * dt));
+    u.uTint.value.lerp(pr.top < H * 0.55 && pr.bottom > H * 0.45 ? RUMA : VIOLET, 1 - Math.exp(-2.2 * dt));
 
     renderer.render(scene, camera);
   };

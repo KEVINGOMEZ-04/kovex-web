@@ -7,10 +7,10 @@
   <script>document.documentElement.classList.add("js");try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch(e){}</script>
   <meta name="theme-color" content="#05020E">
   <title>Apps · Kovex Studio — Ruma v1.3.3</title>
-  <meta name="description" content="Explora Ruma v1.3.3, la app oficial de Kovex Studio: Modo Fiesta Multi-Teléfono, Espacio de Parejas, Recuerdos HD en Google Drive, Chat 2.0 y los 4 planes oficiales.">
+  <meta name="description" content="Conoce Ruma v1.3.3, la app de Kovex Studio: pantallas, demos de Modo Fiesta y pareja, novedades y planes.">
   <link rel="canonical" href="https://kovex.studio/apps.html">
   <meta property="og:title" content="Apps · Kovex Studio — Ruma v1.3.3">
-  <meta property="og:description" content="Conoce Ruma v1.3.3 por dentro: demos interactivas, recorrido pantalla por pantalla, arquitectura técnica y planes oficiales.">
+  <meta property="og:description" content="Conoce Ruma v1.3.3, la app de Kovex Studio: pantallas, demos de Modo Fiesta y pareja, novedades y planes.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kovex.studio/apps.html">
   <meta property="og:image" content="https://kovex.studio/assets/og-kovex.png">
@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pages.css">
 </head>
-<body class="page-apps">
+<body class="page-apps" data-tint="0.2,0.34,1">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -84,7 +84,7 @@
     <section class="page-head" id="ruma" style="padding:0">
       <div class="wrap app-hero">
         <div>
-          <p class="app-id"><img src="assets/ruma/ruma_home_axolotl.png" alt="" width="58" height="58"><span><b>Ruma</b>v1.3.3 para Android y web</span></p>
+          <p class="app-id"><img src="assets/ruma/ruma_icon_192.png" alt="" width="58" height="58"><span><b>Ruma</b>v1.3.3 para Android y web</span></p>
           <h1>Tu gente, en un solo lugar.</h1>
           <p class="lead">Un espacio privado para tus amigos y otro para tu pareja. Planes, recuerdos, películas y chat, solo con quienes tú invites.</p>
           <div class="actions"><a class="btn primary" href="#demos">Probarla aquí</a><a class="btn ghost" href="https://ruma.kovex.studio" target="_blank" rel="noopener noreferrer">Sitio de Ruma</a></div>
@@ -107,12 +107,19 @@
           <li class="reel-item"><button type="button" class="reel-shot" data-open-lightbox="activities" aria-label="Ampliar Planes y metas"><img src="assets/ruma/screens/screen-activities.webp" alt="Planes y metas en Ruma" width="390" height="844" loading="lazy"></button><div><h3>Planes y metas</h3><p>Cuenta regresiva y recordatorios sin saturar.</p></div></li>
           <li class="reel-item"><button type="button" class="reel-shot" data-open-lightbox="activity-detail" aria-label="Ampliar Quién hace qué"><img src="assets/ruma/screens/screen-activity-detail.webp" alt="Quién hace qué en Ruma" width="390" height="844" loading="lazy"></button><div><h3>Quién hace qué</h3><p>Tareas con responsable y progreso automático.</p></div></li>
           <li class="reel-item"><button type="button" class="reel-shot" data-open-lightbox="memories" aria-label="Ampliar Recuerdos"><img src="assets/ruma/screens/screen-memories.webp" alt="Recuerdos en Ruma" width="390" height="844" loading="lazy"></button><div><h3>Recuerdos</h3><p>Fotos y videos en tu Google Drive, por fecha.</p></div></li>
-          <li class="reel-item"><button type="button" class="reel-shot" data-open-lightbox="movies" aria-label="Ampliar Películas"><img src="assets/ruma/screens/screen-movies.webp" alt="Películas en Ruma" width="390" height="844" loading="lazy"></button><div><h3>Películas</h3><p>Lo que vieron, lo que falta y en qué coinciden.</p></div></li>
+          <li class="reel-item"><button type="button" class="reel-shot" data-open-lightbox="movies" aria-label="Ampliar Películas"><img src="assets/ruma/screens/screen-movies.webp" alt="Películas en Ruma" width="390" height="844" loading="lazy"></button><div><h3>Películas</h3><p>Mi lista y En cines, con calificaciones del grupo.</p></div></li>
           <li class="reel-item"><button type="button" class="reel-shot" data-open-lightbox="series" aria-label="Ampliar Series"><img src="assets/ruma/screens/screen-series.webp" alt="Series en Ruma" width="390" height="844" loading="lazy"></button><div><h3>Series</h3><p>Avance por episodio y reseñas sin spoilers.</p></div></li>
           <li class="reel-item"><button type="button" class="reel-shot" data-open-lightbox="books" aria-label="Ampliar Libros"><img src="assets/ruma/screens/screen-books.webp" alt="Libros en Ruma" width="390" height="844" loading="lazy"></button><div><h3>Libros</h3><p>Páginas leídas y reseñas de cada integrante.</p></div></li>
           <li class="reel-item"><button type="button" class="reel-shot" data-open-lightbox="music" aria-label="Ampliar Música"><img src="assets/ruma/screens/screen-music.webp" alt="Música en Ruma" width="390" height="844" loading="lazy"></button><div><h3>Música</h3><p>Una playlist compartida, con dedicatorias.</p></div></li>
           <li class="reel-item"><button type="button" class="reel-shot" data-open-lightbox="chat" aria-label="Ampliar Chat"><img src="assets/ruma/screens/screen-chat.webp" alt="Chat en Ruma" width="390" height="844" loading="lazy"></button><div><h3>Chat</h3><p>Citas, encuestas y match secreto para decidir.</p></div></li>
       </ul>
+    </section>
+
+    <section id="novedades">
+      <div class="wrap trust">
+        <div><h2>Lo nuevo en la 1.3.3.</h2><p class="sub">Lo que llegó desde la 1.2.3.</p><div class="actions"><a class="btn ghost" href="https://ruma.kovex.studio/#novedades">Probar las novedades</a></div></div>
+        <ul><li data-reveal><h3>Cartelera de cine</h3><p>Estrenos en más de 21 ciudades de Colombia y cinco cadenas, con plan, sillas y pendientes. En ruma Extra.</p></li><li data-reveal><h3>Compatibilidad de gustos</h3><p>Qué tanto coincides con cada integrante en películas, series, música y libros. En ruma Extra.</p></li><li data-reveal><h3>Siete paletas de color</h3><p>Dos gratis, en claro y oscuro, y cinco más con ruma Extra.</p></li><li data-reveal><h3>Chat en tu teléfono</h3><p>El historial vive en tu dispositivo, con copia opcional en tu Google Drive.</p></li></ul>
+      </div>
     </section>
 
     <section id="demos">
@@ -232,13 +239,8 @@
               <span class="pill-tag teal">Gratis</span>
             </div>
             <div class="plan-price">$0 <small>/ siempre</small></div>
-            <p class="plan-desc">Lo esencial para empezar con tu pareja y tu círculo cercano.</p>
-            <ul class="plan-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Hasta <strong>3 espacios</strong>: 1 grupo creado + 1 pareja + 1 unido.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Hasta <strong>5 películas, series, libros y canciones</strong> por espacio.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Parejas esencial: Mood + Latido, Pregunta Diaria y Citas; 3 vales, 3 cápsulas y 8 sueños.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Hasta <strong>30 archivos</strong>/recuerdo en Drive y marco Ajolote.</span></li>
-            </ul>
+            <p class="plan-desc">Todo lo esencial para empezar con tu pareja y tu círculo más cercano.</p>
+            <ul class="plan-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Hasta <strong>3 espacios</strong>: 1 grupo de amigos creado + 1 espacio de pareja + 1 grupo de amigos unido.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Hasta <strong>5 películas, 5 series, 5 libros y 5 canciones</strong> por espacio.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Apartado de Parejas</strong>: Mood + Latido, Pregunta Diaria y Citas gratis; <strong>3 vales activos</strong>, <strong>3 cápsulas</strong> y <strong>8 sueños</strong>.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Recuerdos HD en <strong>Google Drive</strong> (hasta <strong>30 archivos</strong>/carga), <strong>2 paletas gratis</strong> (<em>Noche Índigo</em> y <em>Rosa Violeta</em>) en Claro/Oscuro, <strong>degradados predefinidos de perfil</strong> y marco Ajolote.</span></li></ul>
           </article>
 
           <article class="plan-card">
@@ -247,13 +249,8 @@
               <span class="pill-tag rose">Solo Pareja</span>
             </div>
             <div class="plan-price">$5.000 <small>COP / mes</small></div>
-            <p class="plan-desc">Tu espacio privado de pareja sin ningún tope, para ambos.</p>
-            <ul class="plan-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Premium en tu <strong>Espacio de Pareja</strong> (beneficia a los 2).</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Vales, Cápsulas del Tiempo y Bucket List ilimitados</strong>.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Catálogos de películas, series, libros y música ilimitados en pareja.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>100 archivos</strong> en Drive, portadas personalizadas y marcos Celestial/Gold/Neon.</span></li>
-            </ul>
+            <p class="plan-desc">Pensado para parejas que quieren vivir su espacio privado sin ningún tope.</p>
+            <ul class="plan-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Activa <strong>Premium en tu Espacio de Pareja</strong> (beneficia a los 2 integrantes).</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Vales de Amor, Cápsulas del Tiempo y Bucket List ilimitados</strong>.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Películas, series, libros y canciones ilimitados</strong> en tu Espacio de Pareja.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Hasta <strong>100 archivos</strong>/carga en Drive, portadas personalizadas y marcos <strong>Celestial, Gold y Neon</strong>.</span></li></ul>
           </article>
 
           <article class="plan-card">
@@ -262,13 +259,8 @@
               <span class="pill-tag">Para Grupos</span>
             </div>
             <div class="plan-price">$8.000 <small>COP / mes</small></div>
-            <p class="plan-desc">Para grupos activos que quieren Modo Fiesta y catálogos sin límite.</p>
-            <ul class="plan-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Premium en tu grupo creado + <strong>grupos unidos ilimitados</strong>.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Modo Fiesta Multi-Teléfono </strong> con cartas 3D en tu grupo.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Películas, series, libros y canciones ilimitados en tu grupo.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>100 archivos</strong> en Drive, portadas personalizadas y marcos exclusivos.</span></li>
-            </ul>
+            <p class="plan-desc">Ideal para grupos de amigos muy activos que quieren Modo Fiesta y catálogos sin límite.</p>
+            <ul class="plan-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Activa <strong>Premium en tu Grupo de Amigos</strong> creado + <strong>grupos de amigos unidos ilimitados</strong>.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Desbloquea el <strong>Modo Fiesta Multi-Teléfono</strong> (WebGL, modo 1 teléfono y cartas personalizadas del grupo).</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Películas, series, libros y canciones ilimitados</strong> en tu grupo.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Hasta <strong>100 archivos</strong>/carga en Drive, portadas personalizadas y marcos exclusivos.</span></li></ul>
           </article>
 
           <article class="plan-card featured">
@@ -277,13 +269,8 @@
               <span class="pill-tag amber">Fusión Total</span>
             </div>
             <div class="plan-price">$11.000 <small>COP / mes</small></div>
-            <p class="plan-desc">Parejas + Plus juntos: todo el ecosistema Ruma sin límites.</p>
-            <ul class="plan-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Premium en Pareja Y en tu Grupo de Amigos</strong> a la vez.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Modo Fiesta Multi-Teléfono </strong> en amigos y pareja (mazos exclusivos).</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Acceso exclusivo a <strong>Cartelera de Cine Colombia</strong>.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Todo ilimitado: catálogos, vales, cápsulas, bucket list y <strong>100 archivos</strong> Drive.</span></li>
-            </ul>
+            <p class="plan-desc">Parejas + Plus juntos más las funciones exclusivas de cine, afinidad y paletas.</p>
+            <ul class="plan-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Premium en tu Espacio de Pareja Y Grupo de Amigos</strong> + grupos unidos ilimitados + <strong>Modo Fiesta</strong> en ambos.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Exclusivo Extra:</strong> <strong>Cartelera de Cine y Planes de Cine en Colombia️</strong> (5 cadenas, 21+ ciudades y afinidad en cartelera).</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Exclusivo Extra:</strong> <strong>Compatibilidad de Gustos</strong> para todo el espacio y las <strong>5 paletas adicionales</strong> (<em>Grafito, Esmeralda, Océano, Ámbar y Lavanda</em>).</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Todo sin límites:</strong> catálogos, vales, cápsulas, bucket list, <strong>100 archivos</strong> en Drive, portadas personalizadas y todos los marcos.</span></li></ul>
           </article>
         </div>
 
@@ -313,7 +300,7 @@
             <img class="brand-mark" src="assets/favicon.svg" alt="" width="32" height="32">
             <span>Kovex Studio</span>
           </a>
-          <p class="footer-desc">Estudio colombiano independiente enfocado en apps privadas, simples y bien construidas para móvil y web.</p>
+          <p class="footer-desc">Estudio de software colombiano. Productos propios y proyectos para otras empresas.</p>
         </div>
         <div class="footer-col">
           <h4>Productos</h4>

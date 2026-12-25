@@ -745,6 +745,7 @@
     const previewLink = document.getElementById('cc-preview-email');
 
     const topicMap = {
+      proyecto: { email: 'hola@kovex.studio', subject: 'Nuevo proyecto · Kovex Studio' },
       ruma: { email: 'ruma@kovex.studio', subject: 'Consulta sobre Ruma' },
       soporte: { email: 'soporte@kovex.studio', subject: 'Soporte técnico · Kovex Studio' },
       colaboracion: { email: 'hola@kovex.studio', subject: 'Colaboración / Prensa · Kovex Studio' },

@@ -32,3 +32,8 @@ Sitio web oficial de **Kovex Studio** (`kovex.studio`). HTML, CSS y JS 100 % est
 
 ## Paginas internas
 - `css/pages.css` y `js/pages.js` (sin dependencias ni compilacion): fondo, estrella guia, carrusel y lineas animadas.
+
+## Portada
+- Presenta el estudio: las tres piezas del logo cuentan diseño, desarrollo y acompañamiento (`ORDER` y `apart` en `src/home.js`).
+- Para sumar un proyecto, duplica el bloque `article.project` de `index.html`.
+- Las capturas y el ajolote de Ruma están en `assets/ruma/`; el origen es el repo `ruma-web`.
