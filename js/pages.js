@@ -68,7 +68,9 @@ void main(){
   }
   let W = 0, H = 0;
   const resize = () => {
-    W = root.clientWidth; H = window.innerHeight;
+    const w = root.clientWidth, h = canvas.clientHeight || window.innerHeight;
+    if (w === W && h === H) return; // la barra de Safari no cuenta como cambio de tamano
+    W = w; H = h;
     const k = Math.min(devicePixelRatio || 1, 1.5) * 0.7;
     canvas.width = Math.round(W * k); canvas.height = Math.round(H * k);
     if (gl) gl.viewport(0, 0, canvas.width, canvas.height);

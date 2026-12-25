@@ -1,5 +1,7 @@
 /* Kovex: paginas internas, mismo mundo visual que la portada */
-.silk { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.silk { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0; pointer-events: none; }
+/* Safari pinta mal las capas con z-index negativo: el contenido va explicitamente encima */
+.has-silk main, .has-silk .site-footer { position: relative; z-index: 1; }
 .has-silk .ambient-bg { display: none; }
 :root:has(> head > meta[name="color-scheme"][content="light"]) .silk { display: none; }
 :root:has(> head > meta[name="color-scheme"][content="light"]).has-silk .ambient-bg { display: block; }

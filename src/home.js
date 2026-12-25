@@ -233,15 +233,29 @@ function start() {
   const BEAT0 = 1.2, STEP = 1;
 
   let W = 1, H = 1, mobile = false, ratio = Math.min(devicePixelRatio || 1, 1.75);
-  const resize = () => {
-    W = root.clientWidth; H = window.innerHeight; mobile = W < 820;
+  // En celular el logo ocupa el hueco libre entre el encabezado y el titulo
+  let slotY = 0, slotFit = 1;
+  const title = $('.beat-hero h1');
+  const measure = () => {
+    const room = Math.max(90, title.offsetTop + hero.offsetTop - 74);
+    const unit = (2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z) / H; // px a unidades
+    const tall = Math.min(room * 0.9, W * 0.74, 420);
+    slotFit = (tall * unit) / 2.95;
+    slotY = (H / 2 - (70 + room / 2)) * unit - 0.16 * slotFit;
+  };
+  const resize = (force) => {
+    const w = root.clientWidth, h = canvas.clientHeight || window.innerHeight;
+    if (w === W && h === H && !force) return; // la barra de Safari no cuenta como cambio de tamano
+    W = w; H = h; mobile = W < 820 && H > 520;
     renderer.setPixelRatio(ratio);
     renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.updateProjectionMatrix();
     silk.uniforms.uRes.value.set(W, H);
+    if (mobile) measure();
   };
-  resize();
-  window.addEventListener('resize', resize);
+  resize(true);
+  document.fonts?.ready.then(() => resize(true));
+  window.addEventListener('resize', () => resize(false));
 
   const pointer = new Vector2(), aim = new Vector2();
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -279,7 +293,7 @@ function start() {
     frames += 1;
     if (raw < 0.2) slow += raw;
     if (frames === 45) {
-      if (slow / 45 > 0.024 && ratio > 0.75) { ratio = Math.max(0.75, ratio - 0.25); resize(); }
+      if (slow / 45 > 0.024 && ratio > 0.75) { ratio = Math.max(0.75, ratio - 0.25); resize(true); }
       frames = 0; slow = 0;
     }
 
@@ -303,10 +317,12 @@ function start() {
     const leave = Math.max(0, -(journey.getBoundingClientRect().bottom - H) / H);
     logo.visible = atEnd || leave < 1.2;
     if (logo.visible) {
-      const fit = mobile ? Math.min(0.78, (W / H) * 1.35) : clamp(W / H / 1.6, 0.72, 1);
+      const roomy = Math.min(0.78, (W / H) * 1.35);
+      const fit = mobile ? (atEnd ? roomy : lerp(slotFit, Math.min(roomy, H < 620 ? 0.6 : 0.78), apart)) : clamp(W / H / 1.6, 0.72, 1);
       const px = atEnd || mobile ? 0 : 2.12 * clamp(W / H / 1.6, 0.6, 1.15);
-      const py = atEnd ? (mobile ? 0.95 : 0.85) : (mobile ? 1.05 : 0.28 * (1 - apart));
-      const lift = atEnd ? 0 : leave * 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
+      const py = atEnd ? (mobile ? 0.95 : 0.85) : (mobile ? lerp(slotY, H < 620 ? 1.25 : 1.05, apart) : 0.28 * (1 - apart));
+      const gone = Math.max(0, 1 - (top(finale) + finale.offsetHeight) / H); // al llegar al pie, sube con la pagina
+      const lift = (atEnd ? gone : leave) * 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
       logo.position.set(lerp(px, 0, open), lerp(py, 0, open) + lift + Math.sin(time * 0.7) * 0.035, 0);
       logo.scale.setScalar(fit * (atEnd ? 0.74 : lerp(1, 0.86, apart)));
       logo.rotation.y = pointer.x * 0.42 - (atEnd || mobile ? 0 : 0.2) + Math.sin(time * 0.45) * 0.09 + apart * (Math.sin(clamp(b, -0.5, lastB + 0.5) * 1.5) * 0.42 - 0.1);
