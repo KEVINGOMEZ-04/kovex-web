@@ -23,3 +23,9 @@ Sitio web oficial de **Kovex Studio** (`kovex.studio`). HTML, CSS y JS 100 % est
 
 ## Correos usados en el sitio
 `hola@kovex.studio`, `soporte@kovex.studio` y `ruma@kovex.studio` (con `kovex.apps@gmail.com` como contacto alterno de Ruma).
+
+## Portada inmersiva
+- `js/home.js` se genera desde `src/home.js` (three.js incluido) y es lo que se publica.
+- Para recompilar: `npm i three esbuild` y `npx esbuild src/home.js --bundle --minify --format=esm --outfile=js/home.js`.
+- El logo vive en `src/logo.js` (geometría), `assets/kovex-mark.svg` y `assets/favicon.svg`.
+- Sin WebGL, sin JavaScript o con movimiento reducido, la portada se muestra como una página normal.

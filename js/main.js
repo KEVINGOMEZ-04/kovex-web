@@ -116,7 +116,6 @@
      ------------------------------------------------------------------------ */
   const metaScheme = document.querySelector('meta[name="color-scheme"]');
   const themeBtn = document.getElementById('theme-toggle');
-  const systemDarkMQ = window.matchMedia('(prefers-color-scheme: dark)');
 
   const getStoredScheme = () => {
     try {
@@ -130,7 +129,7 @@
   const getRenderedScheme = () => {
     const stored = getStoredScheme();
     if (stored) return stored;
-    return systemDarkMQ.matches ? 'dark' : 'light';
+    return 'dark'; // La marca es oscura por defecto
   };
 
   const syncThemeUI = () => {
@@ -142,14 +141,14 @@
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', rendered === 'dark' ? '#0D0B14' : '#F9F7F2');
+      metaTheme.setAttribute('content', rendered === 'dark' ? '#05020E' : '#F9F7F2');
     }
   };
 
   const applyStoredScheme = () => {
     const stored = getStoredScheme();
     if (metaScheme) {
-      metaScheme.setAttribute('content', stored || 'light dark');
+      metaScheme.setAttribute('content', stored || 'dark');
     }
     syncThemeUI();
   };
@@ -158,24 +157,16 @@
     themeBtn.addEventListener('click', () => {
       const current = getRenderedScheme();
       const target = current === 'dark' ? 'light' : 'dark';
-      const systemCurrent = systemDarkMQ.matches ? 'dark' : 'light';
       try {
-        if (target === systemCurrent) {
-          localStorage.removeItem('color-scheme');
-        } else {
-          localStorage.setItem('color-scheme', target);
-        }
+        localStorage.setItem('color-scheme', target);
       } catch {
-        // Ignore storage errors and still update meta for this view
+        // Sin almacenamiento, el cambio vale solo para esta vista
       }
-      if (metaScheme) {
-        metaScheme.setAttribute('content', target === systemCurrent ? 'light dark' : target);
-      }
+      if (metaScheme) metaScheme.setAttribute('content', target);
       syncThemeUI();
     });
   }
 
-  systemDarkMQ.addEventListener('change', syncThemeUI);
   window.addEventListener('storage', (e) => {
     if (e.key === 'color-scheme') applyStoredScheme();
   });
@@ -354,27 +345,6 @@
   const heroZoom = document.getElementById('hero-zoom-btn');
   const heroTabs = document.querySelectorAll('[data-hero-screen]');
 
-  const tabsBox = document.querySelector('.stage-tabs');
-  const ink = tabsBox ? document.createElement('span') : null;
-  const moveInk = () => {
-    const tab = tabsBox?.querySelector('.stage-tab.active');
-    if (!ink) return;
-    ink.hidden = !tab;
-    if (!tab) return;
-    ink.style.setProperty('--tx', `${tab.offsetLeft}px`);
-    ink.style.setProperty('--ty', `${tab.offsetTop}px`);
-    ink.style.setProperty('--tw', `${tab.offsetWidth}px`);
-    ink.style.setProperty('--th', `${tab.offsetHeight}px`);
-  };
-  if (ink) {
-    ink.className = 'stage-ink';
-    ink.setAttribute('aria-hidden', 'true');
-    tabsBox.prepend(ink);
-    tabsBox.classList.add('has-ink');
-    new ResizeObserver(moveInk).observe(tabsBox);
-    document.fonts?.ready.then(moveInk);
-  }
-
   const setHeroScreen = (id) => {
     swapPhoneImage(heroImg, heroZoom, id);
     heroTabs.forEach((tab) => {
@@ -382,7 +352,6 @@
       tab.classList.toggle('active', active);
       tab.setAttribute('aria-selected', String(active));
     });
-    moveInk();
   };
 
   heroTabs.forEach((tab) => {
@@ -395,79 +364,6 @@
       setHeroScreen(id);
     });
   });
-
-  /* ------------------------------------------------------------------------
-     6b. Recorrido fijo de Ruma y miniaturas vivas (index.html)
-     ------------------------------------------------------------------------ */
-  const story = document.querySelector('.story');
-  if (story) {
-    const steps = Array.from(story.querySelectorAll('.story-step'));
-    const box = story.querySelector('.story-screens');
-    const shots = Array.from(box.querySelectorAll('img'));
-    const stepsEl = story.querySelector('.story-steps');
-    let current = 0;
-    let ticking = false;
-
-    // Las capturas recortadas no disparan la carga diferida: se piden al acercarse
-    const loadShots = () => shots.forEach((img) => { img.loading = 'eager'; img.decode?.().catch(() => {}); });
-    if ('IntersectionObserver' in window) {
-      const near = new IntersectionObserver((entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        loadShots();
-        near.disconnect();
-      }, { rootMargin: '900px 0px' });
-      near.observe(box);
-    } else {
-      loadShots();
-    }
-
-    const updateStory = () => {
-      ticking = false;
-      const mid = window.innerHeight / 2;
-      const r = stepsEl.getBoundingClientRect();
-      const ratio = Math.min(1, Math.max(0, (mid - r.top) / r.height));
-      story.style.setProperty('--story', ratio.toFixed(4));
-      const next = Math.min(steps.length - 1, Math.floor(ratio * steps.length));
-      if (next === current) return;
-      box.classList.toggle('is-back', next < current);
-      steps.forEach((s, n) => s.classList.toggle('is-active', n === next));
-      shots.forEach((img, n) => {
-        img.classList.toggle('is-under', n === current);
-        img.classList.toggle('is-on', n === next);
-        img.classList.toggle('is-moving', n === next);
-      });
-      current = next;
-    };
-    const queueStory = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(updateStory);
-    };
-    window.addEventListener('scroll', queueStory, { passive: true });
-    window.addEventListener('resize', queueStory);
-    updateStory();
-  }
-
-  const playCards = document.querySelectorAll('[data-play]');
-  if (playCards.length && !prefersReducedMotion() && 'IntersectionObserver' in window) {
-    const replay = (card) => {
-      card.classList.remove('is-playing');
-      void card.offsetWidth;
-      card.classList.add('is-playing');
-    };
-    const playIO = new IntersectionObserver(
-      (entries) => entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        replay(e.target);
-        playIO.unobserve(e.target);
-      }),
-      { threshold: 0.5 }
-    );
-    playCards.forEach((card) => {
-      playIO.observe(card);
-      card.addEventListener('mouseenter', () => replay(card));
-    });
-  }
 
   /* ------------------------------------------------------------------------
      7. Recorrido Visual de 6 Pasos (apps.html)
