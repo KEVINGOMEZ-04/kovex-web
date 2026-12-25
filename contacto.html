@@ -22,8 +22,9 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
 </head>
-<body>
+<body class="page-contacto">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -82,61 +83,22 @@
   <main id="contenido">
     <section class="page-head">
       <div class="wrap">
-        <p class="eyebrow hero-anim" style="--stagger:0"><span class="eyebrow-rule" aria-hidden="true"></span>Canales directos</p>
-        <h1 class="hero-anim" style="--stagger:1"><em>Hablemos.</em></h1>
-        <p class="lead hero-anim" style="--stagger:2">Respondemos normalmente en 1 a 2 días hábiles. Sin bots ni formularios que guarden datos en servidores de terceros.</p>
+        <h1>Hablemos.</h1>
+        <p class="lead">Te responde una persona, normalmente en 1 a 2 días hábiles.</p>
       </div>
     </section>
 
-    <!-- Tarjetas de correo con botón copiar -->
-    <section style="padding-top:1rem;">
-      <div class="wrap">
-        <div class="contact-grid">
-          <article class="card spotlight" data-reveal>
-            <span class="pill-tag">General y prensa</span>
-            <a class="contact-email" href="mailto:hola@kovex.studio">hola@kovex.studio</a>
-            <p>Colaboraciones, alianzas, prensa, privacidad y consultas generales sobre el estudio.</p>
-            <div class="contact-card-actions">
-              <a class="btn sm primary" href="mailto:hola@kovex.studio">Enviar correo</a>
-              <button type="button" class="btn sm ghost" data-copy-email="hola@kovex.studio">Copiar</button>
-            </div>
-          </article>
-
-          <article class="card spotlight" data-reveal data-delay="1">
-            <span class="pill-tag teal">Soporte técnico</span>
-            <a class="contact-email" href="mailto:soporte@kovex.studio">soporte@kovex.studio</a>
-            <p>Ayuda con tu cuenta, problemas técnicos, suscripciones o reportes en nuestras apps.</p>
-            <div class="contact-card-actions">
-              <a class="btn sm primary" href="mailto:soporte@kovex.studio">Enviar correo</a>
-              <button type="button" class="btn sm ghost" data-copy-email="soporte@kovex.studio">Copiar</button>
-            </div>
-          </article>
-
-          <article class="card spotlight" data-reveal data-delay="2">
-            <span class="pill-tag rose">Ruma</span>
-            <a class="contact-email" href="mailto:ruma@kovex.studio">ruma@kovex.studio</a>
-            <p>Consultas específicas sobre Ruma, ideas para el Modo Fiesta o reporte de errores. Alterno: <a href="mailto:kovex.apps@gmail.com" style="color:var(--accent);">kovex.apps@gmail.com</a>.</p>
-            <div class="contact-card-actions">
-              <a class="btn sm primary" href="mailto:ruma@kovex.studio">Enviar correo</a>
-              <button type="button" class="btn sm ghost" data-copy-email="ruma@kovex.studio">Copiar</button>
-            </div>
-          </article>
-        </div>
-      </div>
+    <section style="padding-top:0">
+      <div class="wrap mails"><div class="mail"><a href="mailto:hola@kovex.studio">hola@kovex.studio</a><p>Colaboraciones, prensa, privacidad y todo lo demás.</p><button type="button" class="btn sm ghost" data-copy-email="hola@kovex.studio" aria-label="Copiar hola@kovex.studio">Copiar</button></div><div class="mail"><a href="mailto:soporte@kovex.studio">soporte@kovex.studio</a><p>Ayuda con tu cuenta, tu suscripción o un error.</p><button type="button" class="btn sm ghost" data-copy-email="soporte@kovex.studio" aria-label="Copiar soporte@kovex.studio">Copiar</button></div><div class="mail"><a href="mailto:ruma@kovex.studio">ruma@kovex.studio</a><p>Ideas y reportes sobre Ruma. También en <a href="mailto:kovex.apps@gmail.com">kovex.apps@gmail.com</a>.</p><button type="button" class="btn sm ghost" data-copy-email="ruma@kovex.studio" aria-label="Copiar ruma@kovex.studio">Copiar</button></div></div>
     </section>
 
-    <!-- Compositor rápido (100% cliente, abre mailto) -->
-    <section class="surface-band">
+    <section>
       <div class="wrap">
         <div class="composer-card" data-reveal>
           <div>
-            <span class="pill-tag">Sin servidores intermedios</span>
-            <h2 style="margin-top:0.75rem;">Prepara tu mensaje en segundos</h2>
-            <p style="color:var(--muted);margin-top:0.85rem;font-size:0.95rem;">
-              Este compositor funciona 100 % en tu navegador: al enviar, abre tu aplicación de correo prellenada hacia el buzón exacto (<code id="cc-preview-email">ruma@kovex.studio</code>).
-            </p>
+            <h2>Escribe tu mensaje.</h2>
+            <p class="sub">Al enviarlo se abre tu app de correo con todo listo para <code id="cc-preview-email">ruma@kovex.studio</code>. Este sitio no guarda nada.</p>
           </div>
-
           <form class="composer-form" id="contact-composer">
             <div class="field">
               <label for="cc-topic">Motivo de contacto</label>
@@ -166,16 +128,9 @@
       </div>
     </section>
 
-    <!-- Preguntas Frecuentes -->
     <section>
       <div class="wrap">
-        <div class="section-head" data-reveal>
-          <div class="section-head-copy">
-            <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>Preguntas frecuentes</p>
-            <h2>Respuestas rápidas antes de escribir.</h2>
-          </div>
-        </div>
-
+        <h2>Antes de escribir.</h2>
         <div class="faq-list" data-reveal>
           <details class="faq-item" open>
             <summary>
@@ -217,6 +172,7 @@
             </div>
           </details>
         </div>
+      
       </div>
     </section>
   </main>
@@ -266,5 +222,6 @@
   </footer>
 
   <script src="js/main.js" defer></script>
+  <script src="js/pages.js" defer></script>
 </body>
 </html>

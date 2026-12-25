@@ -29,3 +29,6 @@ Sitio web oficial de **Kovex Studio** (`kovex.studio`). HTML, CSS y JS 100 % est
 - Para recompilar: `npm i three esbuild` y `npx esbuild src/home.js --bundle --minify --format=esm --outfile=js/home.js`.
 - El logo vive en `src/logo.js` (geometría), `assets/kovex-mark.svg` y `assets/favicon.svg`.
 - Sin WebGL, sin JavaScript o con movimiento reducido, la portada se muestra como una página normal.
+
+## Paginas internas
+- `css/pages.css` y `js/pages.js` (sin dependencias ni compilacion): fondo, estrella guia, carrusel y lineas animadas.

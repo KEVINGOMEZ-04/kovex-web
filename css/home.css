@@ -119,3 +119,6 @@ body { background: #05020e; }
 /* Version estatica */
 html:not(.live) .beat-ruma { padding-block: 3.5rem !important; }
 html:not(.live) .fiesta-spin { display: none; }
+
+/* Encabezado */
+.home .wrap { width: 100%; max-width: none; padding-inline: clamp(1.25rem, 5.5vw, 6rem); }
