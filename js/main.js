@@ -315,16 +315,36 @@
   /* ------------------------------------------------------------------------
      5. Helper para cambiar pantalla de un teléfono con transición suave
      ------------------------------------------------------------------------ */
-  const swapPhoneImage = (imgEl, zoomBtn, screenId) => {
+  const swapPhoneImage = async (imgEl, zoomBtn, screenId) => {
     if (!imgEl) return;
     const screen = getScreen(screenId);
-    imgEl.classList.add('is-swapping');
-    setTimeout(() => {
+    if (zoomBtn) zoomBtn.dataset.openLightbox = screen.id;
+    imgEl.dataset.want = screen.id;
+    const box = imgEl.parentElement;
+    const commit = () => {
       imgEl.src = screen.src;
       imgEl.alt = screen.alt;
-      if (zoomBtn) zoomBtn.dataset.openLightbox = screen.id;
-      imgEl.classList.remove('is-swapping');
-    }, prefersReducedMotion() ? 0 : 120);
+    };
+    const layer = new Image();
+    layer.src = screen.src;
+    layer.alt = '';
+    layer.className = 'phone-layer';
+    try {
+      await layer.decode();
+    } catch {
+      // Si no decodifica, el cambio directo sigue funcionando
+    }
+    if (imgEl.dataset.want !== screen.id) return;
+    box.querySelectorAll('.phone-layer').forEach((n) => n.remove());
+    if (prefersReducedMotion()) {
+      commit();
+      return;
+    }
+    box.appendChild(layer);
+    layer.addEventListener('animationend', () => {
+      if (imgEl.dataset.want === screen.id) commit();
+      requestAnimationFrame(() => layer.remove());
+    });
   };
 
   /* ------------------------------------------------------------------------
@@ -334,6 +354,27 @@
   const heroZoom = document.getElementById('hero-zoom-btn');
   const heroTabs = document.querySelectorAll('[data-hero-screen]');
 
+  const tabsBox = document.querySelector('.stage-tabs');
+  const ink = tabsBox ? document.createElement('span') : null;
+  const moveInk = () => {
+    const tab = tabsBox?.querySelector('.stage-tab.active');
+    if (!ink) return;
+    ink.hidden = !tab;
+    if (!tab) return;
+    ink.style.setProperty('--tx', `${tab.offsetLeft}px`);
+    ink.style.setProperty('--ty', `${tab.offsetTop}px`);
+    ink.style.setProperty('--tw', `${tab.offsetWidth}px`);
+    ink.style.setProperty('--th', `${tab.offsetHeight}px`);
+  };
+  if (ink) {
+    ink.className = 'stage-ink';
+    ink.setAttribute('aria-hidden', 'true');
+    tabsBox.prepend(ink);
+    tabsBox.classList.add('has-ink');
+    new ResizeObserver(moveInk).observe(tabsBox);
+    document.fonts?.ready.then(moveInk);
+  }
+
   const setHeroScreen = (id) => {
     swapPhoneImage(heroImg, heroZoom, id);
     heroTabs.forEach((tab) => {
@@ -341,6 +382,7 @@
       tab.classList.toggle('active', active);
       tab.setAttribute('aria-selected', String(active));
     });
+    moveInk();
   };
 
   heroTabs.forEach((tab) => {
@@ -353,6 +395,79 @@
       setHeroScreen(id);
     });
   });
+
+  /* ------------------------------------------------------------------------
+     6b. Recorrido fijo de Ruma y miniaturas vivas (index.html)
+     ------------------------------------------------------------------------ */
+  const story = document.querySelector('.story');
+  if (story) {
+    const steps = Array.from(story.querySelectorAll('.story-step'));
+    const box = story.querySelector('.story-screens');
+    const shots = Array.from(box.querySelectorAll('img'));
+    const stepsEl = story.querySelector('.story-steps');
+    let current = 0;
+    let ticking = false;
+
+    // Las capturas recortadas no disparan la carga diferida: se piden al acercarse
+    const loadShots = () => shots.forEach((img) => { img.loading = 'eager'; img.decode?.().catch(() => {}); });
+    if ('IntersectionObserver' in window) {
+      const near = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        loadShots();
+        near.disconnect();
+      }, { rootMargin: '900px 0px' });
+      near.observe(box);
+    } else {
+      loadShots();
+    }
+
+    const updateStory = () => {
+      ticking = false;
+      const mid = window.innerHeight / 2;
+      const r = stepsEl.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+      story.style.setProperty('--story', ratio.toFixed(4));
+      const next = Math.min(steps.length - 1, Math.floor(ratio * steps.length));
+      if (next === current) return;
+      box.classList.toggle('is-back', next < current);
+      steps.forEach((s, n) => s.classList.toggle('is-active', n === next));
+      shots.forEach((img, n) => {
+        img.classList.toggle('is-under', n === current);
+        img.classList.toggle('is-on', n === next);
+        img.classList.toggle('is-moving', n === next);
+      });
+      current = next;
+    };
+    const queueStory = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(updateStory);
+    };
+    window.addEventListener('scroll', queueStory, { passive: true });
+    window.addEventListener('resize', queueStory);
+    updateStory();
+  }
+
+  const playCards = document.querySelectorAll('[data-play]');
+  if (playCards.length && !prefersReducedMotion() && 'IntersectionObserver' in window) {
+    const replay = (card) => {
+      card.classList.remove('is-playing');
+      void card.offsetWidth;
+      card.classList.add('is-playing');
+    };
+    const playIO = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        replay(e.target);
+        playIO.unobserve(e.target);
+      }),
+      { threshold: 0.5 }
+    );
+    playCards.forEach((card) => {
+      playIO.observe(card);
+      card.addEventListener('mouseenter', () => replay(card));
+    });
+  }
 
   /* ------------------------------------------------------------------------
      7. Recorrido Visual de 6 Pasos (apps.html)

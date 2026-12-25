@@ -18,7 +18,8 @@ Sitio web oficial de **Kovex Studio** (`kovex.studio`). HTML, CSS y JS 100 % est
 ## Publicar en Cloudflare Pages o GitHub Pages
 - Sin comando de build.
 - Directorio de salida: `/`.
-- Dominio personalizado: `kovex.studio`.
+- Dominio personalizado: `kovex.studio` (configúralo en Settings → Pages antes de cambiar el DNS).
+- Las fuentes viven en `assets/fonts/`; el sitio no llama a servicios externos.
 
 ## Correos usados en el sitio
 `hola@kovex.studio`, `soporte@kovex.studio` y `ruma@kovex.studio` (con `kovex.apps@gmail.com` como contacto alterno de Ruma).
