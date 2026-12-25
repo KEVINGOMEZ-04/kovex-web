@@ -6,6 +6,11 @@
 (() => {
   'use strict';
 
+  // Direccion limpia: /index.html se muestra como /
+  if (location.protocol.startsWith('http') && location.pathname.endsWith('/index.html')) {
+    history.replaceState(history.state, '', location.pathname.slice(0, -10) + location.search + location.hash);
+  }
+
   const prefersReducedMotion = () =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
