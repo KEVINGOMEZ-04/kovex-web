@@ -18,7 +18,7 @@
     window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* ------------------------------------------------------------------------
-     Catálogo central de las 9 pantallas reales de Ruma (v1.3.3)
+     Catálogo central de las 9 pantallas reales de Ruma (v1.3.7)
      ------------------------------------------------------------------------ */
   const RUMA_SCREENS = [
     {
@@ -466,10 +466,10 @@
     const names = ['Ana', 'Kevin', 'Sofi', 'Mateo', 'Valen', 'Lucas'];
     const rainbow = ['#38BDF8', '#A78BFA', '#F472B6', '#FB7185', '#FBBF24', '#2DD4BF'];
     const prompts = [
-      { type: 'Verdad', text: '¿Cuál ha sido el plan improvisado del grupo que terminó siendo inolvidable?' },
-      { type: 'Reto', text: 'Recomienda en 15 segundos una película o canción que todos deban agregar a Ruma hoy.' },
-      { type: 'Castigo ligero', text: 'Elige la próxima salida en Planes y Metas y sé quien lance el primer recordatorio.' },
-      { type: 'Verdad', text: '¿Qué foto o recuerdo guardado en Drive volverías a vivir este fin de semana?' }
+      { type: 'Verdad', text: '¿Cuál es el oso más grande que has hecho en una fiesta y quién de aquí fue testigo?' },
+      { type: 'Reto', text: 'Haz un comercial de 20 segundos vendiendo a la persona de tu derecha como electrodoméstico.' },
+      { type: 'Castigo ligero', text: 'El grupo te pone un nombre artístico y solo te pueden llamar así durante lo que queda de la noche.' },
+      { type: 'Verdad', text: '¿Qué amistad perdiste y todavía te preguntas qué pasó?' }
     ];
 
     let count = 4;
