@@ -278,9 +278,9 @@ function start() {
   };
   const top = (el) => el.getBoundingClientRect().top;
 
-  let last = performance.now(), born = last, time = 0, t = -1, fin = 0, beatNow = -1, flash = 0;
+  let last = performance.now(), time = 0, t = -1, fin = 0, beatNow = -1, flash = 0;
   let slow = 0, frames = 0, running = true, starSize = 0.6, creedP = 0, lastY = window.scrollY, speed = 0;
-  const intro = () => clamp((performance.now() - born) / 2100);
+  const intro = () => clamp(time / 1.9); // cuenta tiempo dibujado: un tiron al arrancar no se come la entrada
 
   const frame = (now) => {
     if (!running) return;
@@ -429,9 +429,8 @@ function start() {
     running = on;
   });
   canvas.addEventListener('webglcontextlost', () => { running = false; root.classList.remove('live'); });
-  born = performance.now();
   requestAnimationFrame(frame);
-  root.classList.add('ready');
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ready')));
 }
 
 if (root.classList.contains('live')) {

@@ -4,7 +4,7 @@
    Tipografía: Archivo (Display y UI) · JetBrains Mono (Tech)
    ========================================================================== */
 
-@font-face { font-family: "Archivo"; src: url("../assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("../assets/fonts/archivo-kovex.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 
 :root {
@@ -2737,3 +2737,15 @@ h1 em, h2 em { font-style: normal; }
 .motion-tip button:last-child { background: none; color: inherit; padding: 0 0.8rem; }
 .motion-tip button:focus-visible { outline: 2px solid #7c2bff; outline-offset: 2px; }
 @media (max-width: 480px) { .motion-tip { border-radius: 24px; padding-left: 1rem; font-size: 0.88rem; } }
+
+/* Paso suave entre paginas */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: encabezado; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.28s; }
+}
+/* Con letra grande en el celular, el boton crece en vez de cortar su texto */
+@media (max-width: 480px) { .btn { white-space: normal; text-align: center; line-height: 1.15; max-width: 100%; } }
+
+/* Los titulos entran cuando su letra ya cargo: nada cambia de forma a mitad de camino */
+.js.motion:not(.typed) :is(.rise > span, .big .w > span, .beat-hero .say, .beat-hero .actions, .page-head .lead, .page-head .actions) { animation-play-state: paused !important; }

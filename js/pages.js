@@ -78,20 +78,6 @@ void main(){
   resize();
   window.addEventListener('resize', resize);
 
-  /* ---------- Titulares por palabra ---------- */
-  document.querySelectorAll('main h1').forEach((h) => {
-    if (calm) return;
-    let n = 0;
-    const words = h.textContent.trim().split(/\s+/);
-    h.setAttribute('aria-label', words.join(' '));
-    h.textContent = '';
-    words.forEach((w) => {
-      const o = document.createElement('span'); o.className = 'rise'; o.setAttribute('aria-hidden', 'true');
-      const i = document.createElement('span'); i.textContent = w; i.style.setProperty('--w', n); n += 1;
-      o.append(i); h.append(o, ' ');
-    });
-  });
-
   /* ---------- Estrella: se posa al final de cada titulo ---------- */
   const stops = Array.from(document.querySelectorAll('main h1, main h2, main [data-stop]')).filter((h) => !h.closest('dialog, .prose'));
   const slots = stops.map((h) => { const s = document.createElement('span'); s.className = 'star-stop'; s.setAttribute('aria-hidden', 'true'); h.append(s); return s; });
